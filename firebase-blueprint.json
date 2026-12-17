@@ -1,0 +1,232 @@
+{
+  "entities": {
+    "Release": {
+      "title": "Release",
+      "description": "A music release project (Single, EP, or Album) owned by a single artist or band account.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the release owner."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Release title."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["Single", "EP", "Album"],
+          "description": "Release format."
+        },
+        "releaseDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Target release date in YYYY-MM-DD format."
+        },
+        "budgetCad": {
+          "type": "number",
+          "description": "Planned release budget in Canadian Dollars (CAD)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["ownerId", "title", "type", "releaseDate", "budgetCad", "createdAt", "updatedAt"]
+    },
+    "Track": {
+      "title": "Track",
+      "description": "An individual song belonging to a release, tracking metadata and production stage.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the parent release owner."
+        },
+        "releaseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent release document ID."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Track title."
+        },
+        "bpm": {
+          "type": "number",
+          "description": "Tempo in beats per minute (20 to 350)."
+        },
+        "musicalKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24,
+          "description": "Musical key signature (e.g. F#m, Cmaj)."
+        },
+        "length": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 8,
+          "pattern": "^\\d{1,3}:[0-5]\\d$",
+          "description": "Track duration in M:SS or MM:SS format."
+        },
+        "stage": {
+          "type": "string",
+          "enum": ["Writing", "Mixing", "Mastering", "Done"],
+          "description": "Current production stage of the track."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["ownerId", "releaseId", "title", "bpm", "musicalKey", "length", "stage", "createdAt", "updatedAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "A release checklist item with category, due date, and completion state.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the parent release owner."
+        },
+        "releaseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent release document ID."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Checklist task title."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Artwork", "Details", "Upload", "Other"],
+          "description": "Checklist category."
+        },
+        "dueDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Due date in YYYY-MM-DD format."
+        },
+        "done": {
+          "type": "boolean",
+          "description": "Whether the checklist task is ticked complete."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["ownerId", "releaseId", "title", "category", "dueDate", "done", "createdAt", "updatedAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "A release expense entry recorded in Canadian Dollars (CAD).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the parent release owner."
+        },
+        "releaseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent release document ID."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Expense description."
+        },
+        "amountCad": {
+          "type": "number",
+          "description": "Expense amount in CAD (>= 0)."
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Expense date in YYYY-MM-DD format."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["ownerId", "releaseId", "description", "amountCad", "date", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/releases/{releaseId}": {
+      "schema": { "$ref": "#/entities/Release" },
+      "description": "Top-level releases owned strictly by ownerId."
+    },
+    "/releases/{releaseId}/tracks/{trackId}": {
+      "schema": { "$ref": "#/entities/Track" },
+      "description": "Tracks belonging to a release."
+    },
+    "/releases/{releaseId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/Task" },
+      "description": "Checklist tasks belonging to a release."
+    },
+    "/releases/{releaseId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Expenses in CAD belonging to a release."
+    }
+  }
+}

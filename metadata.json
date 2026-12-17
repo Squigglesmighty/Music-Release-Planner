@@ -1,0 +1,6 @@
+{
+  "name": "CueSheet — Music Release Planner",
+  "description": "A dark studio-style release planner that helps independent musicians keep tracks, deadlines, checklists, and CAD budgets in one place.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
